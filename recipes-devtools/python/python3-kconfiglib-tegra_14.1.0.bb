@@ -20,6 +20,6 @@ RDEPENDS:${PN} += " \
 "
 
 python () {
-    if 'openembedded-layer' in d.getVar('BBFILE_COLLECTIONS').split():
+    if bb.utils.have_layer('meta-oe', d):
         raise bb.parse.SkipRecipe("meta-oe layer present, recipe not required")
 }
